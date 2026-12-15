@@ -464,12 +464,12 @@ button.pvc{width:100%;border:0;padding:0;margin:0;font:inherit;text-align:left;c
 .pvc:hover .lg.vd video{transform:scale(1.04)}
 .pvc .lg.vd em{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(8,9,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-style:normal;font-size:12.5px;letter-spacing:.01em}
 .pvc .lg.vd em::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
-dialog.vdl{width:min(400px,calc(100% - 24px));max-height:none;background:#000;border-radius:22px;overflow:visible}
-.vdl video{display:block;width:100%;aspect-ratio:9/16;max-height:82svh;border-radius:22px;background:#000;object-fit:contain}
+dialog.vdl{width:min(400px,calc(100% - 24px),calc(78svh * 9 / 16));max-height:none;padding:0;border:0;background:transparent;box-shadow:none;border-radius:20px;overflow:visible}
+.vdl video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:20px;background:#000;object-fit:cover;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .vdl .x{position:absolute;right:-6px;top:-50px;width:40px;height:40px;border-radius:12px;border:0;background:#fff;color:var(--ink);font-size:22px;cursor:pointer}
-.vdl .ig{position:absolute;left:0;right:0;bottom:-44px;text-align:center;color:#fff;font-size:14px;opacity:.85}
+.vdl .ig{position:absolute;left:0;right:0;bottom:-40px;display:block;padding:0;border:0;background:none;text-align:center;color:#fff;font-size:14px;opacity:.85}
 .vdl .ig:hover{opacity:1}
-@media(max-width:640px){dialog.vdl{width:min(360px,calc(100% - 40px))}.vdl video{max-height:74svh}}
+@media(max-width:640px){dialog.vdl{width:min(360px,calc(100% - 40px),calc(72svh * 9 / 16))}}
 </style>
 </head>
 <body>
