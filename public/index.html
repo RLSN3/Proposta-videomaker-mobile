@@ -89,6 +89,11 @@ html.lock{overflow:hidden}
 .cli{margin-top:18px;display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);font-size:14px;color:#B4B8C4}
 .cli i{width:6px;height:6px;border-radius:50%;background:var(--blue2);animation:pulse 1.6s ease-in-out infinite}
 .cli b{color:#fff;font-weight:700}.cli[hidden]{display:none}
+.cli-edit{margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#AEB4C2}
+.cli-edit label{font-weight:600}
+.cli-edit input{width:min(220px,65vw);padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:#151923;color:#fff;font:inherit;font-size:13px;outline:none}
+.cli-edit input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(74,134,255,.15)}
+.cli-edit button{padding:9px 12px;border:0;border-radius:8px;background:var(--blue2);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
 .mp{position:absolute;z-index:4;pointer-events:none;display:flex;gap:2px;font-size:16px;line-height:1.3;white-space:nowrap}
 .mp svg{width:22px;height:22px;filter:drop-shadow(0 4px 10px rgba(37,99,235,.6))}
@@ -494,6 +499,7 @@ dialog.vdl{width:min(400px,calc(100% - 24px),calc(78svh * 9 / 16));max-height:no
    <p class="yr">Produção de vídeos</p>
    <p>Roteiro, captação e edição de vídeos para o Instagram da sua marca, feitos para passar confiança e mostrar o valor do seu trabalho.</p>
    <p class="cli" id="cli"><i aria-hidden="true"></i><span>Cliente: <b id="cliname">Você</b></span></p>
+   <div class="cli-edit"><label for="client-name-input">Editar cliente:</label><input id="client-name-input" type="text" maxlength="60" value="Isaac Paiva" placeholder="Digite o nome do cliente"><button type="button" id="client-name-save">Atualizar</button></div>
   </div>
  </div>
  <div class="mp a" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 3l16 7-7 2-2 7z" fill="#4A86FF" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span>RLSN</span></div>
@@ -653,8 +659,22 @@ const PF=[{n:'Bioclinic',k:'Ver os vídeos no Instagram',u:'https://www.instagra
 const SV=['Identidade visual','Criação de sites','Gestão de redes sociais','Consultoria estratégica'];
 let sel=['p',2];
 
-/* cliente */
-{const nm=(new URLSearchParams(location.search).get('para')||CONFIG.cliente||'').trim().slice(0,60);if(nm){$('#cliname').textContent=nm;document.title='Proposta de produção de vídeos · '+nm}}
+/* cliente editável */
+{
+ const input=$('#client-name-input'),save=$('#client-name-save');
+ const initial=(new URLSearchParams(location.search).get('para')||CONFIG.cliente||'').trim().slice(0,60);
+ const applyName=()=>{
+  const nm=input.value.trim().slice(0,60);
+  $('#cliname').textContent=nm||'Você';
+  document.title=nm?'Proposta de produção de vídeos · '+nm:'Proposta de produção de vídeos';
+  if(nm){const url=new URL(location.href);url.searchParams.set('para',nm);history.replaceState({},'',url)}
+  else{const url=new URL(location.href);url.searchParams.delete('para');history.replaceState({},'',url)}
+ };
+ input.value=initial;
+ applyName();
+ save.addEventListener('click',applyName);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter')applyName()});
+}
 
 /* detalhes (janela) */
 const dlg=$('#dlg'),dsh=$('#dsh');
