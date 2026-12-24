@@ -571,6 +571,9 @@ section[id]{scroll-margin-top:96px}
 /* com janela aberta, volta o cursor normal do sistema */
 @media(pointer:fine){html.cur:has(dialog[open]),html.cur:has(dialog[open]) *{cursor:auto!important}html.cur:has(dialog[open]) a,html.cur:has(dialog[open]) button,html.cur:has(dialog[open]) label,html.cur:has(dialog[open]) select,html.cur:has(dialog[open]) summary{cursor:pointer!important}html:has(dialog[open]) #cr,html:has(dialog[open]) #cd{opacity:0!important}}
 @media(prefers-reduced-motion:reduce){.cue2 .ms i,.htitle .mk img{animation:none}}
+
+/* topo contínuo: o vídeo da capa entra em degradê, sem linha na emenda */
+.hero .bgv{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 clamp(120px,20vh,220px));mask-image:linear-gradient(to bottom,transparent 0,#000 clamp(120px,20vh,220px))}
 </style>
 </head>
 <body>
@@ -806,7 +809,7 @@ $('#morewa').href=wa('Olá, Railson! Quero saber mais sobre os outros serviços 
 /* revelação e contadores */
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $$('.pn,.ein').forEach(p=>{let i=0;p.querySelectorAll('.rv').forEach(r=>r.style.setProperty('--d',Math.min(i++,6)))});
-const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(calm)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)};
+const count=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(calm)return;const t0=performance.now();(function f(t){const k=Math.max(0,Math.min(1,(t-t0)/1400)),e=1-Math.pow(1-k,3);el.textContent=pre+Math.round(to*e)+suf;if(k<1)requestAnimationFrame(f)})(t0)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('.n[data-to]').forEach(count);io.unobserve(e.target)}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 $$('.rv').forEach(r=>io.observe(r));
 /* luz na capa */
