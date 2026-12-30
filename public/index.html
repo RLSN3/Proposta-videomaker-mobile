@@ -826,7 +826,7 @@ $('#sv').innerHTML=SV.map((s,i)=>`<li class="lift rv"><small>0${i+1}</small><b>$
 })();
 /* portfólio em slides: passa sozinho, devagar; dá para arrastar, usar as setas ou os pontos */
 (()=>{const t=$('#pv'),w=$('#pvw'),dots=$('#pvd'),dl=$('#vdl');if(!t||t.children.length<2)return;
- const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,N=t.children.length,ESPERA=4500,PASSO=1200;
+ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,N=t.children.length,ESPERA=3200,PASSO=1400;
  [...t.children].forEach((c,i)=>{c.dataset.i=i});
  dots.innerHTML=PF.map((c,i)=>`<button type="button" data-i="${i}" aria-label="Ver ${c.n}"></button>`).join('');
  let raf=0,anim=false,toque=false,mouse=false,visivel=false,tm=0,ps=0;
